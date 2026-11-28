@@ -628,7 +628,15 @@
                 body: JSON.stringify({ symptoms: symptoms })
             });
 
-            const data = await response.json();
+            const rawText = await response.text();
+            let data;
+            try {
+                data = JSON.parse(rawText);
+            } catch {
+                throw new Error(
+                    "Backend returned HTML instead of JSON. Check that backendUrl is your exact deployed .workers.dev URL."
+                );
+            }
 
             if (!response.ok) {
                 throw new Error(data.error || "Unable to analyze symptoms right now.");
