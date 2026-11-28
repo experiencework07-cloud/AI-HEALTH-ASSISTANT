@@ -509,6 +509,32 @@ textarea::placeholder {
     position: relative;
     z-index: 1;
 }
+
+.invalid-card {
+    display: none;
+    margin-top: 22px;
+    padding: 18px 22px;
+    background: rgba(65, 16, 28, 0.55);
+    border: 1px solid rgba(255, 42, 95, 0.45);
+    border-radius: 14px;
+    box-shadow: 0 0 24px rgba(255, 42, 95, 0.14);
+    position: relative;
+    z-index: 1;
+}
+
+.invalid-card-title {
+    color: #ff4d6d;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.invalid-card-desc {
+    color: #e2e8f0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}        
 </style>
 </head>
 <body>
@@ -547,6 +573,11 @@ textarea::placeholder {
     <div id="loading">
         <div class="spinner"></div>
         <span>Analyzing symptoms &amp; preparing guidance...</span>
+    </div>
+
+    <div id="invalid-prompt-card" class="invalid-card">
+        <div class="invalid-card-title">⚠️ Invalid Medical Prompt Detected</div>
+        <p id="invalid-prompt-text" class="invalid-card-desc"></p>
     </div>
 
     <div id="result-wrapper">
@@ -610,7 +641,6 @@ textarea::placeholder {
     let activeBtn = null;
     let speechCancelled = false;
 
-    // Press Enter inside the textarea to trigger analysis (Shift+Enter adds a new line)
     document.getElementById("symptoms").addEventListener("keydown", function (event) {
         if (event.key === "Enter" && !event.shiftKey) {
             event.preventDefault();
@@ -618,19 +648,51 @@ textarea::placeholder {
         }
     });
 
-    // Hide inline error when user starts typing
     document.getElementById("symptoms").addEventListener("input", function () {
         document.getElementById("validation-msg").style.display = "none";
+        document.getElementById("invalid-prompt-card").style.display = "none";
     });
 
     function fillTestCase(text) {
         const box = document.getElementById("symptoms");
         box.value = text;
         document.getElementById("validation-msg").style.display = "none";
+        document.getElementById("invalid-prompt-card").style.display = "none";
         box.focus();
     }
 
-    // Load voices early for male voice selection
+    function looksLikeGibberish(input) {
+        const cleaned = input.trim().toLowerCase();
+        // Known health/symptom keywords allow short/unusual terms through
+        const healthWords = /\b(pain|ache|aches|aching|fever|cough|cold|flu|throat|headache|migraine|nausea|vomit|vomiting|dizzy|dizziness|rash|itch|itchy|red|redness|swelling|swollen|burn|burning|acid|acidity|gerd|stomach|belly|diarrhea|constipation|fatigue|tired|weak|weakness|numb|numbness|breath|breathing|chest|ear|eye|eyes|nose|sinus|joint|joints|back|neck|sleep|insomnia|anxiety|stress|allergy|allergies|infection|conjunctivitis|cramp|cramps|bloating|bleeding|dizzy|faint|chills|sweating)\b/i;
+        if (healthWords.test(cleaned)) return false;
+
+        // Single long word with no spaces or weird consonant clusters (e.g., "grawerwty", "asjfkjgkjhdfvkj...")
+        const words = cleaned.split(/\s+/).filter(Boolean);
+        if (words.length === 1) {
+            const w = words[0].replace(/[^a-z]/g, "");
+            if (w.length >= 7 && !/[aeiou]{2}/.test(w)) return true;
+            if (w.length >= 10) return true;
+            if (/[^aeiou\s]{5,}/.test(w)) return true;
+        }
+
+        // Any word with 5+ consecutive consonants and no spaces/vowels
+        if (/[^aeiou\s]{5,}/.test(cleaned) && !/\s/.test(cleaned)) return true;
+
+        return false;
+    }
+
+    function showInvalidPrompt(rawInput) {
+        const invalidCard = document.getElementById("invalid-prompt-card");
+        const invalidText = document.getElementById("invalid-prompt-text");
+        const resultWrapper = document.getElementById("result-wrapper");
+
+        resultWrapper.style.display = "none";
+        invalidText.textContent = `Invalid Prompt: "${rawInput}" does not appear to describe any medical symptoms or health conditions. Please enter physical symptoms, discomforts, or wellness concerns.`;
+        invalidCard.style.display = "block";
+    }
+
+    // Male voice setup with 0.3s (300ms) pause between lines
     let cachedVoices = [];
     function loadVoices() {
         cachedVoices = window.speechSynthesis.getVoices();
@@ -642,7 +704,6 @@ textarea::placeholder {
 
     function getElegantMaleVoice() {
         const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
-        // Prefer natural/refined English male voices available in modern browsers
         const preferredNames = [
             "Google UK English Male",
             "Daniel",
@@ -670,7 +731,6 @@ textarea::placeholder {
         }
     }
 
-    // Speaks each line sequentially with a 0.3-second (300ms) pause between lines
     async function speakSection(sectionKey, btnElement) {
         const wasSameButton = (activeBtn === btnElement);
         stopSpeech();
@@ -692,8 +752,8 @@ textarea::placeholder {
             await new Promise((resolve) => {
                 const utterance = new SpeechSynthesisUtterance(lines[i]);
                 if (maleVoice) utterance.voice = maleVoice;
-                utterance.rate = 0.94;   // Calm, articulate pacing
-                utterance.pitch = 0.92;  // Refined, warm male tone
+                utterance.rate = 0.94;
+                utterance.pitch = 0.92;
                 utterance.onend = resolve;
                 utterance.onerror = resolve;
                 window.speechSynthesis.speak(utterance);
@@ -701,7 +761,6 @@ textarea::placeholder {
 
             if (speechCancelled) break;
 
-            // 0.3 second (300ms) break after every line
             if (i < lines.length - 1) {
                 await new Promise((r) => setTimeout(r, 300));
             }
@@ -724,17 +783,24 @@ textarea::placeholder {
 
         const symptoms = document.getElementById("symptoms").value.trim();
         const validationMsg = document.getElementById("validation-msg");
+        const invalidCard = document.getElementById("invalid-prompt-card");
         const loadingDiv = document.getElementById("loading");
         const resultWrapper = document.getElementById("result-wrapper");
 
-        // Inline message instead of browser alert popup
+        validationMsg.style.display = "none";
+        invalidCard.style.display = "none";
+
         if (!symptoms) {
             validationMsg.textContent = "Please describe your symptoms first.";
             validationMsg.style.display = "block";
             return;
         }
 
-        validationMsg.style.display = "none";
+        if (looksLikeGibberish(symptoms)) {
+            showInvalidPrompt(symptoms);
+            return;
+        }
+
         loadingDiv.style.display = "block";
         resultWrapper.style.display = "none";
 
@@ -750,9 +816,7 @@ textarea::placeholder {
             try {
                 data = JSON.parse(rawText);
             } catch {
-                throw new Error(
-                    "Backend returned HTML instead of JSON. Check that backendUrl is your exact deployed .workers.dev URL."
-                );
+                throw new Error("Backend returned non-JSON response.");
             }
 
             if (!response.ok) {
@@ -761,19 +825,21 @@ textarea::placeholder {
 
             const res = data.result;
 
-            // Populate Condition + Match Percentage
+            if (res && res.validPrompt === false) {
+                showInvalidPrompt(symptoms);
+                return;
+            }
+
             document.getElementById("res-condition").textContent = res.condition || "Preliminary Assessment";
             const matchText = String(res.matchPercentage || "90%").includes("Match")
                 ? res.matchPercentage
                 : `${res.matchPercentage} Match`;
             document.getElementById("res-match").textContent = matchText;
 
-            // 1. Clinical Overview
             const overviewText = res.clinicalOverview || "";
             document.getElementById("res-overview").textContent = overviewText;
             currentSpeechLines.overview = ["Clinical Overview.", ...splitIntoLines(overviewText)];
 
-            // 2. Recommended Natural Home Remedies
             const remediesList = Array.isArray(res.homeRemedies) ? res.homeRemedies : [];
             const ul = document.createElement("ul");
             const remedyLines = ["Recommended Natural Home Remedies."];
@@ -793,12 +859,10 @@ textarea::placeholder {
             remediesContainer.appendChild(ul);
             currentSpeechLines.remedies = remedyLines;
 
-            // 3. Dietary & Lifestyle Guidance
             const dietaryText = res.dietaryLifestyle || "";
             document.getElementById("res-dietary").textContent = dietaryText;
             currentSpeechLines.dietary = ["Dietary and Lifestyle Guidance.", ...splitIntoLines(dietaryText)];
 
-            // 4. Specialist Consultation Advice
             const specialistText = res.specialistAdvice || "";
             document.getElementById("res-specialist").textContent = specialistText;
             currentSpeechLines.specialist = ["Specialist Consultation Advice.", ...splitIntoLines(specialistText)];
