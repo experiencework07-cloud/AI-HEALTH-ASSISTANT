@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Health & Home Remedy Assistant</title>
+    <title>AI — Health Assistant</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Rajdhani:wght@500;600;700&display=swap');
+        @import url('[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)');
 
         :root {
-            --primary: #00f0ff;
-            --primary-hover: #7000ff;
-            --bg-color: #050b14;
-            --card-bg: rgba(10, 20, 38, 0.75);
-            --text-main: #e2f1ff;
-            --text-muted: #8ab4f8;
-            --border-color: rgba(0, 240, 255, 0.3);
-            --glow: 0 0 15px rgba(0, 240, 255, 0.4);
-            --accent-magenta: #ff007f;
+            --bg-dark: #041016;
+            --panel-bg: #071720;
+            --card-bg: #091d28;
+            --card-inner: #06131b;
+            --cyan: #19e6d5;
+            --blue: #00b8ff;
+            --border-glow: rgba(25, 230, 213, 0.28);
+            --border-subtle: rgba(25, 230, 213, 0.14);
+            --text-main: #eaf6f8;
+            --text-muted: #8ea9b5;
         }
 
         * {
@@ -26,159 +27,227 @@
         }
 
         body {
-            font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
-            background-color: var(--bg-color);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(112, 0, 255, 0.12) 0%, transparent 40%),
-                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(circle at 18% 12%, rgba(25, 230, 213, 0.11) 0%, transparent 42%),
+                radial-gradient(circle at 82% 88%, rgba(0, 184, 255, 0.09) 0%, transparent 45%),
+                linear-gradient(rgba(25, 230, 213, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(25, 230, 213, 0.035) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
             color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 16px;
+            padding: 24px 16px;
         }
 
         .container {
             width: 100%;
-            max-width: 650px;
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-radius: 16px;
-            box-shadow: 0 0 30px rgba(0, 240, 255, 0.15), inset 0 0 15px rgba(0, 240, 255, 0.05);
-            padding: 24px;
-            border: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, var(--primary), var(--accent-magenta), transparent);
+            max-width: 780px;
+            background: linear-gradient(180deg, rgba(8, 26, 36, 0.94), rgba(5, 18, 25, 0.96));
+            border-radius: 20px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 45px rgba(25, 230, 213, 0.12), inset 0 0 24px rgba(25, 230, 213, 0.04);
+            padding: 32px 24px;
         }
 
         @media (min-width: 640px) {
             .container {
-                padding: 36px;
+                padding: 40px 44px;
             }
         }
 
+        /* Top Pill Badge */
+        .top-badge-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .top-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: rgba(25, 230, 213, 0.07);
+            border: 1px solid rgba(25, 230, 213, 0.25);
+            color: var(--cyan);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .top-badge .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+        }
+
+        /* Header */
         .header {
             text-align: center;
             margin-bottom: 28px;
         }
 
         .header h1 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary);
-            font-size: 1.8rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             margin-bottom: 8px;
+        }
+
+        .header h1 span {
+            color: var(--cyan);
         }
 
         .header p {
             color: var(--text-muted);
-            font-size: 1rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
-        .form-group {
+        /* Quick Exhibition Test Cases */
+        .quick-cases {
             margin-bottom: 20px;
+        }
+
+        .quick-cases-label {
+            display: block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .case-pill {
+            background: rgba(11, 32, 44, 0.85);
+            border: 1px solid var(--border-subtle);
+            color: #cfe4ec;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .case-pill:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            background: rgba(25, 230, 213, 0.08);
+        }
+
+        /* Form Input */
+        .form-group {
+            margin-bottom: 18px;
         }
 
         label {
             display: block;
-            font-family: 'Orbitron', sans-serif;
             font-size: 0.85rem;
             font-weight: 600;
-            letter-spacing: 1px;
             margin-bottom: 8px;
-            color: var(--primary);
-            text-transform: uppercase;
+            color: var(--cyan);
         }
 
         textarea {
             width: 100%;
-            padding: 14px;
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            font-family: 'Rajdhani', sans-serif;
-            font-size: 1.05rem;
+            padding: 16px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.5;
             color: #ffffff;
-            background-color: rgba(5, 15, 30, 0.7);
-            transition: all 0.3s ease;
+            background-color: #040e14;
+            transition: all 0.25s ease;
             resize: vertical;
-            min-height: 120px;
+            min-height: 115px;
         }
 
         textarea:focus {
             outline: none;
-            border-color: var(--primary);
-            background-color: rgba(5, 20, 40, 0.9);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            border-color: var(--cyan);
+            box-shadow: 0 0 0 3px rgba(25, 230, 213, 0.12);
         }
 
         textarea::placeholder {
-            color: #4a6b8c;
+            color: #546e7a;
         }
 
+        /* Primary CTA Button */
         .btn {
             width: 100%;
-            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-            color: #000;
-            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(90deg, #19e6c1 0%, #00b8ff 100%);
+            color: #03131a;
+            font-family: inherit;
             border: none;
-            padding: 16px;
-            font-size: 1rem;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border-radius: 10px;
+            padding: 15px;
+            font-size: 0.98rem;
+            font-weight: 700;
+            border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 20px rgba(25, 230, 213, 0.25);
         }
 
         .btn:hover {
-            background: linear-gradient(135deg, #00d5ff, var(--accent-magenta));
-            color: #ffffff;
-            box-shadow: 0 0 25px rgba(255, 0, 127, 0.6);
-            transform: translateY(-2px);
+            filter: brightness(1.07);
+            box-shadow: 0 6px 26px rgba(25, 230, 213, 0.4);
+            transform: translateY(-1px);
         }
 
+        /* Inline Validation Message */
+        #inline-message {
+            display: none;
+            margin-top: 16px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(255, 179, 0, 0.08);
+            border: 1px solid rgba(255, 179, 0, 0.35);
+            color: #ffd54f;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        /* Loading State */
         #loading {
             display: none;
             text-align: center;
-            margin-top: 24px;
-            color: var(--primary);
-            font-family: 'Orbitron', sans-serif;
+            margin-top: 22px;
+            color: var(--cyan);
             font-size: 0.9rem;
-            letter-spacing: 1px;
+            font-weight: 600;
         }
 
         .spinner {
-            border: 3px solid rgba(0, 240, 255, 0.1);
-            border-top: 3px solid var(--primary);
-            border-right: 3px solid var(--accent-magenta);
+            border: 3px solid rgba(25, 230, 213, 0.15);
+            border-top: 3px solid var(--cyan);
             border-radius: 50%;
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             animation: spin 0.8s linear infinite;
-            margin: 0 auto 12px;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            margin: 0 auto 10px;
         }
 
         @keyframes spin {
@@ -186,72 +255,171 @@
             100% { transform: rotate(360deg); }
         }
 
+        /* Structured Result Container */
         #result-card {
             display: none;
-            margin-top: 28px;
+            margin-top: 26px;
             padding: 22px;
-            background: rgba(0, 240, 255, 0.05);
-            border-left: 4px solid var(--primary);
-            border-right: 1px solid rgba(0, 240, 255, 0.2);
-            border-top: 1px solid rgba(0, 240, 255, 0.2);
-            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-            border-radius: 10px;
-            line-height: 1.7;
-            box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.05);
+            background: rgba(6, 20, 28, 0.9);
+            border: 1px solid var(--border-glow);
+            border-radius: 16px;
         }
 
-        #result-card h4 {
-            font-family: 'Orbitron', sans-serif;
-            color: var(--primary);
-            font-size: 1rem;
-            letter-spacing: 1px;
-            margin-top: 16px;
-            margin-bottom: 8px;
-            text-transform: uppercase;
+        .condition-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-wrap: wrap;
         }
 
-        #result-card h4:first-child {
-            margin-top: 0;
+        .condition-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
         }
 
-        #result-card ul {
-            padding-left: 20px;
-            color: #d0e5ff;
+        .match-badge {
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(25, 230, 213, 0.1);
+            border: 1px solid rgba(25, 230, 213, 0.4);
+            color: var(--cyan);
+            font-size: 0.8rem;
+            font-weight: 700;
         }
 
-        #result-card li {
+        .section-box {
+            background: var(--card-inner);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin-bottom: 14px;
+        }
+
+        .section-box.specialist-box {
+            border-left: 3px solid var(--blue);
+            background: linear-gradient(90deg, rgba(0, 184, 255, 0.08), rgba(6, 19, 27, 0.95));
+            margin-bottom: 0;
+        }
+
+        .section-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .section-heading {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--cyan);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .specialist-box .section-heading {
+            color: #38bdf8;
+        }
+
+        .listen-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(25, 230, 213, 0.08);
+            border: 1px solid rgba(25, 230, 213, 0.3);
+            color: var(--cyan);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .listen-btn:hover, .listen-btn.speaking {
+            background: var(--cyan);
+            color: #03131a;
+        }
+
+        .section-text {
+            font-size: 0.92rem;
+            line-height: 1.6;
+            color: #d6e8ef;
+        }
+
+        .remedy-list {
+            padding-left: 18px;
+            color: #d6e8ef;
+            font-size: 0.92rem;
+            line-height: 1.65;
+        }
+
+        .remedy-list li {
             margin-bottom: 6px;
         }
 
+        .remedy-list li strong {
+            color: #ffffff;
+        }
+
+        /* Footer Disclaimer */
         .disclaimer {
-            margin-top: 28px;
+            margin-top: 24px;
             text-align: center;
-            font-size: 0.85rem;
-            color: #5a7b9c;
-            border-top: 1px solid rgba(0, 240, 255, 0.15);
-            padding-top: 18px;
-            letter-spacing: 0.5px;
+            font-size: 0.78rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 16px;
+        }
+
+        .disclaimer strong {
+            color: #cbd5e1;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
+    <div class="top-badge-wrap">
+        <div class="top-badge">
+            <span class="dot"></span> GET YOUR HOME REMEDIES NOW
+        </div>
+    </div>
+
     <div class="header">
-        <h1>🩺 AI Health Assistant</h1>
-        <p>AI for Better Life — School Science Exhibition Model</p>
+        <h1>🩺 AI — <span>HEALTH ASSISTANT</span></h1>
+        <p>Health, Hygiene, and Sanitation — Preliminary Symptom Triage &amp; Natural Home Remedies</p>
+    </div>
+
+    <div class="quick-cases">
+        <span class="quick-cases-label">Quick Exhibition Test Cases (Click to Fill):</span>
+        <div class="pill-row">
+            <button type="button" class="case-pill" onclick="fillCase('I have red, itchy, watery eyes with mild irritation since morning.')">Eye Irritation / Conjunctivitis</button>
+            <button type="button" class="case-pill" onclick="fillCase('I have a throbbing headache on one side, sensitivity to light, and mild nausea.')">Migraine</button>
+            <button type="button" class="case-pill" onclick="fillCase('I have a burning sensation in my chest after meals, sour burps, and mild bloating.')">Acidity / GERD</button>
+            <button type="button" class="case-pill" onclick="fillCase('I have a scratchy throat, mild fever, runny nose, and body aches since yesterday.')">Viral Cold &amp; Flu</button>
+        </div>
     </div>
 
     <div class="form-group">
-        <label for="symptoms">Describe Your Symptoms:</label>
-        <textarea id="symptoms" placeholder="e.g., I have a scratchy throat, slight fever, and body aches since morning."></textarea>
+        <label for="symptoms">Enter Patient Symptoms:</label>
+        <textarea id="symptoms" placeholder="Describe what you are experiencing in detail (e.g., sore throat, dry cough, bone ache, eye irritation, etc.)..."></textarea>
     </div>
 
-    <button class="btn" onclick="analyzeSymptoms()">Analyze Symptoms & Get Guidance</button>
+    <button id="analyze-btn" class="btn" onclick="analyzeSymptoms()">Run AI Symptom Analysis</button>
+
+    <div id="inline-message"></div>
 
     <div id="loading">
         <div class="spinner"></div>
-        <span>AI is analyzing symptoms...</span>
+        <span>Analyzing symptoms via Edge AI...</span>
     </div>
 
     <div id="result-card">
@@ -259,22 +427,133 @@
     </div>
 
     <div class="disclaimer">
-        ⚠️ <strong>Educational Exhibition Model:</strong> This AI application is designed for demonstration purposes only. Always consult a qualified medical professional for health concerns.
+        ⚠️ <strong>Educational Science Exhibition Model:</strong> This AI tool provides preliminary wellness insights and traditional home remedies for informational purposes only. Always consult a licensed doctor for medical diagnosis.
     </div>
 </div>
 
 <script>
+    // PASTE YOUR CLOUDFLARE WORKER URL HERE:
+    const backendUrl = "https://health-ai-backend.experience-work07.workers.dev/";
+
+    // Fill textarea from Quick Test Case buttons
+    function fillCase(text) {
+        const box = document.getElementById("symptoms");
+        box.value = text;
+        document.getElementById("inline-message").style.display = "none";
+        box.focus();
+    }
+
+    // Press Enter in textarea to trigger analysis (Shift+Enter adds a new line)
+    document.getElementById("symptoms").addEventListener("keydown", function(event) {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            analyzeSymptoms();
+        }
+    });
+
+    // Elegant Male Voice Narration with 0.3s Pause After Every Line
+    let activeButton = null;
+    let speechQueueTimer = null;
+
+    function getElegantMaleVoice() {
+        const voices = window.speechSynthesis.getVoices();
+        const preferredNames = [
+            "Google UK English Male",
+            "Microsoft Ryan Online (Natural)",
+            "Microsoft George",
+            "Daniel",
+            "Arthur",
+            "Alex",
+            "Male"
+        ];
+        for (const name of preferredNames) {
+            const match = voices.find(v => v.name.toLowerCase().includes(name.toLowerCase()) && v.lang.startsWith("en"));
+            if (match) return match;
+        }
+        return voices.find(v => v.lang.startsWith("en")) || voices[0] || null;
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => { getElegantMaleVoice(); };
+
+    function stopSpeech() {
+        clearTimeout(speechQueueTimer);
+        window.speechSynthesis.cancel();
+        if (activeButton) {
+            activeButton.classList.remove("speaking");
+            activeButton.innerHTML = "🔊 Listen";
+            activeButton = null;
+        }
+    }
+
+    function speakLines(buttonEl, lines) {
+        // Toggle off if clicking the same button while speaking
+        if (activeButton === buttonEl) {
+            stopSpeech();
+            return;
+        }
+
+        stopSpeech();
+        activeButton = buttonEl;
+        buttonEl.classList.add("speaking");
+        buttonEl.innerHTML = "⏹ Stop";
+
+        const maleVoice = getElegantMaleVoice();
+        let index = 0;
+
+        function speakNextLine() {
+            if (index >= lines.length || activeButton !== buttonEl) {
+                stopSpeech();
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(lines[index]);
+            if (maleVoice) utterance.voice = maleVoice;
+            utterance.rate = 0.94;  // Calm, measured, elegant cadence
+            utterance.pitch = 0.92; // Slightly deeper, composed tone
+
+            utterance.onend = () => {
+                index++;
+                if (index < lines.length && activeButton === buttonEl) {
+                    // 0.3-second (300ms) pause after every line
+                    speechQueueTimer = setTimeout(speakNextLine, 300);
+                } else {
+                    stopSpeech();
+                }
+            };
+
+            utterance.onerror = () => {
+                stopSpeech();
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        speakNextLine();
+    }
+
+    function escapeHtml(str) {
+        return String(str || "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
     async function analyzeSymptoms() {
-        // PASTE YOUR CLOUDFLARE WORKER URL HERE INSIDE THE QUOTES:
-        const backendUrl = "https://health-ai-backend.experience-work07.workers.dev/";
-        
+        stopSpeech();
         const symptoms = document.getElementById("symptoms").value.trim();
         const loadingDiv = document.getElementById("loading");
         const resultCard = document.getElementById("result-card");
         const outputContent = document.getElementById("output-content");
+        const inlineMessage = document.getElementById("inline-message");
 
+        inlineMessage.style.display = "none";
+
+        // Inline message instead of popup alert when empty
         if (!symptoms) {
-            alert("Please describe your symptoms first.");
+            inlineMessage.textContent = "Please describe your symptoms first.";
+            inlineMessage.style.display = "block";
+            resultCard.style.display = "none";
             return;
         }
 
@@ -295,11 +574,83 @@
                 throw new Error(data.error || "Server error");
             }
 
-            outputContent.innerHTML = data.result;
+            const res = data.result;
+            const remediesArray = Array.isArray(res.remedies) ? res.remedies : [];
+
+            const remediesHtml = remediesArray.map(r =>
+                `<li><strong>${escapeHtml(r.title)}:</strong> ${escapeHtml(r.detail)}</li>`
+            ).join("");
+
+            // Prepare line-by-line narration arrays for each section
+            const overviewLines = [
+                "Clinical Overview.",
+                ...String(res.clinicalOverview || "").split(/(?<=[.!?])\s+/).filter(Boolean)
+            ];
+
+            const remedyLines = [
+                "Recommended Natural Home Remedies.",
+                ...remediesArray.map(r => `${r.title}. ${r.detail}`)
+            ];
+
+            const dietLines = [
+                "Dietary and Lifestyle Guidance.",
+                ...String(res.dietaryLifestyle || "").split(/(?<=[.!?])\s+/).filter(Boolean)
+            ];
+
+            const specialistLines = [
+                "Specialist Consultation Advice.",
+                ...String(res.specialistAdvice || "").split(/(?<=[.!?])\s+/).filter(Boolean)
+            ];
+
+            outputContent.innerHTML = `
+                <div class="condition-header">
+                    <div class="condition-title">${escapeHtml(res.condition || "Preliminary Assessment")}</div>
+                    <div class="match-badge">${escapeHtml(res.match || "AI Match")}</div>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-top">
+                        <div class="section-heading">🩺 Clinical Overview</div>
+                        <button type="button" class="listen-btn" id="listen-overview">🔊 Listen</button>
+                    </div>
+                    <p class="section-text">${escapeHtml(res.clinicalOverview)}</p>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-top">
+                        <div class="section-heading">🌿 Recommended Natural Home Remedies</div>
+                        <button type="button" class="listen-btn" id="listen-remedies">🔊 Listen</button>
+                    </div>
+                    <ul class="remedy-list">${remediesHtml}</ul>
+                </div>
+
+                <div class="section-box">
+                    <div class="section-top">
+                        <div class="section-heading">🍵 Dietary &amp; Lifestyle Guidance</div>
+                        <button type="button" class="listen-btn" id="listen-diet">🔊 Listen</button>
+                    </div>
+                    <p class="section-text">${escapeHtml(res.dietaryLifestyle)}</p>
+                </div>
+
+                <div class="section-box specialist-box">
+                    <div class="section-top">
+                        <div class="section-heading">👨‍⚕️ Specialist Consultation Advice</div>
+                        <button type="button" class="listen-btn" id="listen-specialist">🔊 Listen</button>
+                    </div>
+                    <p class="section-text">${escapeHtml(res.specialistAdvice)}</p>
+                </div>
+            `;
+
+            document.getElementById("listen-overview").onclick = function() { speakLines(this, overviewLines); };
+            document.getElementById("listen-remedies").onclick = function() { speakLines(this, remedyLines); };
+            document.getElementById("listen-diet").onclick = function() { speakLines(this, dietLines); };
+            document.getElementById("listen-specialist").onclick = function() { speakLines(this, specialistLines); };
+
             resultCard.style.display = "block";
 
         } catch (error) {
-            alert("Error running AI analysis: " + error.message);
+            inlineMessage.textContent = "Error running AI analysis: " + error.message;
+            inlineMessage.style.display = "block";
         } finally {
             loadingDiv.style.display = "none";
         }
