@@ -918,6 +918,149 @@ textarea:focus {
     textarea {
         text-align: left;
     }
+}
+/* 1. Severity & Duration Quick Tags */
+.triage-tags-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.triage-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.triage-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-right: 2px;
+}
+
+.triage-tag {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 245, 212, 0.24);
+    color: #cbd5e1;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.triage-tag:hover {
+    border-color: var(--bio-teal);
+    color: #ffffff;
+}
+
+.triage-tag.active {
+    background: rgba(0, 245, 212, 0.18);
+    border-color: var(--bio-teal);
+    color: #ffffff;
+    box-shadow: 0 0 12px rgba(0, 245, 212, 0.25);
+}
+
+/* 2. Export / Share Report Button & Two-Option Panel */
+.report-actions {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(0, 245, 212, 0.2);
+    position: relative;
+}
+
+.share-main-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: rgba(0, 245, 212, 0.1);
+    border: 1px solid rgba(0, 245, 212, 0.4);
+    color: var(--bio-teal);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.share-main-btn:hover {
+    background: rgba(0, 245, 212, 0.18);
+    border-color: var(--bio-teal);
+    color: #ffffff;
+}
+
+.report-menu {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.report-menu.open {
+    display: grid;
+}
+
+.report-option-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: rgba(3, 12, 24, 0.85);
+    border: 1px solid rgba(0, 245, 212, 0.28);
+    color: #f0f9ff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.report-option-btn span {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--bio-teal);
+}
+
+.report-option-btn small {
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.report-option-btn:hover {
+    background: rgba(0, 245, 212, 0.14);
+    border-color: var(--bio-teal);
+}
+
+/* Mobile Responsive Alignment (<520px) */
+@media (max-width: 520px) {
+    .triage-tags-wrap {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .triage-group {
+        justify-content: center;
+    }
+
+    .report-menu {
+        grid-template-columns: 1fr;
+    }
+
+    .report-option-btn {
+        align-items: center;
+        text-align: center;
+    }
 }    
 </style>
 </head>
@@ -960,6 +1103,20 @@ textarea:focus {
     <div class="form-group">
         <label class="input-label" for="symptoms">Enter Patient Symptoms:</label>
         <textarea id="symptoms" placeholder="Describe what you are experiencing in detail (e.g., sore throat, dry cough, bone ache, eye irritation, etc.)..."></textarea>
+        <div class="triage-tags-wrap">
+    <div class="triage-group">
+        <span class="triage-label">Severity:</span>
+        <button type="button" class="triage-tag" data-group="severity" onclick="selectTriageTag(this, 'Severity: Mild')">Mild</button>
+        <button type="button" class="triage-tag" data-group="severity" onclick="selectTriageTag(this, 'Severity: Moderate')">Moderate</button>
+        <button type="button" class="triage-tag" data-group="severity" onclick="selectTriageTag(this, 'Severity: Severe')">Severe</button>
+    </div>
+    <div class="triage-group">
+        <span class="triage-label">Duration:</span>
+        <button type="button" class="triage-tag" data-group="duration" onclick="selectTriageTag(this, 'Duration: 1–2 days')">1–2 days</button>
+        <button type="button" class="triage-tag" data-group="duration" onclick="selectTriageTag(this, 'Duration: 3–5 days')">3–5 days</button>
+        <button type="button" class="triage-tag" data-group="duration" onclick="selectTriageTag(this, 'Duration: 1+ week')">1+ week</button>
+    </div>
+</div>    
         <div id="validation-msg" class="inline-error">Please describe your symptoms first.</div>
     </div>
 
@@ -1016,6 +1173,22 @@ textarea:focus {
             </div>
             <div id="res-specialist" class="box-body"></div>
         </div>
+
+        <div class="report-actions">
+    <button type="button" id="share-report-btn" class="share-main-btn" onclick="toggleReportMenu()">
+        📋 Export / Share Report
+    </button>
+    <div id="report-menu" class="report-menu">
+        <button type="button" class="report-option-btn" onclick="copyCleanSummary()">
+            <span>📄 Copy Clean Formatted Summary</span>
+            <small id="copy-status">Copy text to clipboard</small>
+        </button>
+        <button type="button" class="report-option-btn" onclick="downloadReportImage()">
+            <span>🖼️ Download Report Image (PNG)</span>
+            <small>Save visual medical summary card</small>
+        </button>
+    </div>
+</div>
     </div>
 
     <div class="disclaimer">
@@ -1336,6 +1509,257 @@ textarea:focus {
 
     // Restore saved theme on page load (defaults to original Blue)
     applyTheme(localStorage.getItem("aiHealthTheme") || "blue");
+
+    // 1. Severity & Duration Quick Tags Logic
+function selectTriageTag(btn, tagText) {
+    const group = btn.getAttribute("data-group");
+    const box = document.getElementById("symptoms");
+    const wasActive = btn.classList.contains("active");
+
+    // Clear active state in the same group (severity or duration)
+    document.querySelectorAll(`.triage-tag[data-group="${group}"]`).forEach(el => {
+        el.classList.remove("active");
+    });
+
+    // Remove any existing tag of that group from the textarea
+    const regex = group === "severity"
+        ? /\s*\[Severity:\s*[^\]]+\]/gi
+        : /\s*\[Duration:\s*[^\]]+\]/gi;
+    let current = box.value.replace(regex, "").trim();
+
+    if (!wasActive) {
+        btn.classList.add("active");
+        current = current ? `${current} [${tagText}]` : `[${tagText}]`;
+    }
+
+    box.value = current;
+    box.focus();
+}
+
+// 2. Toggle 2-Option Report Menu
+function toggleReportMenu() {
+    const menu = document.getElementById("report-menu");
+    if (menu) {
+        menu.classList.toggle("open");
+    }
+}
+
+// Gather current report data cleanly from the DOM
+function getCurrentReportData() {
+    const condition = document.getElementById("res-condition")?.textContent.trim() || "Preliminary Assessment";
+    const match = document.getElementById("res-match")?.textContent.trim() || "";
+    const overview = document.getElementById("res-overview")?.textContent.trim() || "";
+    const dietary = document.getElementById("res-dietary")?.textContent.trim() || "";
+    const specialist = document.getElementById("res-specialist")?.textContent.trim() || "";
+    const symptomsInput = document.getElementById("symptoms")?.value.trim() || "";
+
+    const remedyItems = [];
+    document.querySelectorAll("#res-remedies li").forEach(li => {
+        remedyItems.push(li.textContent.trim());
+    });
+
+    return { condition, match, overview, remedyItems, dietary, specialist, symptomsInput };
+}
+
+// Option A: Copy Clean Formatted Summary
+async function copyCleanSummary() {
+    const r = getCurrentReportData();
+    const remediesFormatted = r.remedyItems.length
+        ? r.remedyItems.map((item, idx) => `  ${idx + 1}. ${item}`).join("\n")
+        : "  • None listed";
+
+    const formattedText = [
+        "==========================================",
+        "AI — HEALTH ASSISTANT | PRELIMINARY REPORT",
+        "==========================================",
+        `Reported Symptoms: ${r.symptomsInput}`,
+        `Assessment: ${r.condition} (${r.match})`,
+        "",
+        "1. CLINICAL OVERVIEW",
+        r.overview,
+        "",
+        "2. RECOMMENDED NATURAL HOME REMEDIES",
+        remediesFormatted,
+        "",
+        "3. DIETARY & LIFESTYLE GUIDANCE",
+        r.dietary,
+        "",
+        "4. SPECIALIST CONSULTATION ADVICE",
+        r.specialist,
+        "",
+        "Disclaimer: Educational science exhibition model for informational purposes only. Always consult a licensed doctor for medical diagnosis."
+    ].join("\n");
+
+    const statusEl = document.getElementById("copy-status");
+    try {
+        await navigator.clipboard.writeText(formattedText);
+        if (statusEl) statusEl.textContent = "✅ Copied to clipboard!";
+    } catch {
+        const temp = document.createElement("textarea");
+        temp.value = formattedText;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        if (statusEl) statusEl.textContent = "✅ Copied to clipboard!";
+    }
+
+    setTimeout(() => {
+        if (statusEl) statusEl.textContent = "Copy text to clipboard";
+    }, 2500);
+}
+
+// Option B: Download Clean Report Image (PNG via Native Canvas)
+function wrapCanvasText(ctx, text, maxWidth) {
+    const words = (text || "").split(/\s+/);
+    const lines = [];
+    let currentLine = "";
+
+    for (const word of words) {
+        const testLine = currentLine ? `${currentLine} ${word}` : word;
+        if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+            lines.push(currentLine);
+            currentLine = word;
+        } else {
+            currentLine = testLine;
+        }
+    }
+    if (currentLine) lines.push(currentLine);
+    return lines;
+}
+
+function downloadReportImage() {
+    const r = getCurrentReportData();
+    const isPurple = document.body.classList.contains("theme-purple");
+    const accent = isPurple ? "#a88bfa" : "#00f5d4";
+    const accentSecondary = isPurple ? "#c4b5fd" : "#00bbf9";
+
+    const width = 920;
+    const pad = 48;
+    const contentWidth = width - pad * 2;
+
+    // Measure text height first so the image fits any length cleanly
+    const measureCanvas = document.createElement("canvas");
+    const mCtx = measureCanvas.getContext("2d");
+
+    mCtx.font = "500 17px 'Plus Jakarta Sans', sans-serif";
+    const symptomLines = wrapCanvasText(mCtx, `Symptoms: ${r.symptomsInput}`, contentWidth - 36);
+    const overviewLines = wrapCanvasText(mCtx, r.overview, contentWidth - 36);
+    const dietaryLines = wrapCanvasText(mCtx, r.dietary, contentWidth - 36);
+    const specialistLines = wrapCanvasText(mCtx, r.specialist, contentWidth - 36);
+
+    const remedyLineGroups = r.remedyItems.map(item =>
+        wrapCanvasText(mCtx, `• ${item}`, contentWidth - 36)
+    );
+    const totalRemedyLines = remedyLineGroups.reduce((sum, grp) => sum + grp.length, 0);
+
+    const dynamicHeight =
+        210 +
+        (symptomLines.length * 24 + 34) +
+        (overviewLines.length * 25 + 68) +
+        (totalRemedyLines * 25 + (remedyLineGroups.length * 6) + 68) +
+        (dietaryLines.length * 25 + 68) +
+        (specialistLines.length * 25 + 68) +
+        90;
+
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.max(760, dynamicHeight);
+    const ctx = canvas.getContext("2d");
+
+    // Background
+    ctx.fillStyle = "#030b16";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Subtle top accent bar
+    const grad = ctx.createLinearGradient(0, 0, width, 0);
+    grad.addColorStop(0, accent);
+    grad.addColorStop(1, accentSecondary);
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, width, 6);
+
+    // Outer frame
+    ctx.strokeStyle = isPurple ? "rgba(168, 139, 250, 0.35)" : "rgba(0, 245, 212, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(20, 20, width - 40, canvas.height - 40);
+
+    let y = 66;
+
+    // Header Title
+    ctx.fillStyle = accent;
+    ctx.font = "700 14px 'Space Grotesk', sans-serif";
+    ctx.fillText("AI — HEALTH ASSISTANT • PRELIMINARY TRIAGE REPORT", pad, y);
+    y += 38;
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 30px 'Space Grotesk', sans-serif";
+    ctx.fillText(r.condition, pad, y);
+
+    if (r.match) {
+        ctx.font = "700 16px 'Space Grotesk', sans-serif";
+        ctx.fillStyle = "#34d399";
+        const badgeW = ctx.measureText(r.match).width + 24;
+        ctx.fillText(r.match, width - pad - badgeW + 12, y - 4);
+    }
+    y += 28;
+
+    // Reported Symptoms Box
+    const symBoxH = symptomLines.length * 24 + 26;
+    ctx.fillStyle = "rgba(255, 255, 255, 0.04)";
+    ctx.fillRect(pad, y, contentWidth, symBoxH);
+    ctx.fillStyle = "#94a3b8";
+    ctx.font = "500 16px 'Plus Jakarta Sans', sans-serif";
+    symptomLines.forEach((line, i) => {
+        ctx.fillText(line, pad + 18, y + 26 + i * 24);
+    });
+    y += symBoxH + 22;
+
+    function drawSection(title, lines, highlight) {
+        const boxH = lines.length * 25 + 56;
+        ctx.fillStyle = highlight ? "rgba(0, 187, 249, 0.10)" : "rgba(7, 19, 34, 0.92)";
+        ctx.fillRect(pad, y, contentWidth, boxH);
+        ctx.strokeStyle = highlight ? accentSecondary : "rgba(255, 255, 255, 0.1)";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(pad, y, contentWidth, boxH);
+
+        ctx.fillStyle = highlight ? accentSecondary : accent;
+        ctx.font = "700 17px 'Space Grotesk', sans-serif";
+        ctx.fillText(title, pad + 18, y + 30);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "400 16px 'Plus Jakarta Sans', sans-serif";
+        lines.forEach((line, idx) => {
+            ctx.fillText(line, pad + 18, y + 58 + idx * 25);
+        });
+
+        y += boxH + 16;
+    }
+
+    drawSection("Clinical Overview", overviewLines, false);
+
+    const flatRemedyLines = [];
+    remedyLineGroups.forEach(grp => {
+        grp.forEach(l => flatRemedyLines.push(l));
+    });
+    drawSection("Recommended Natural Home Remedies", flatRemedyLines.length ? flatRemedyLines : ["None listed"], false);
+    drawSection("Dietary & Lifestyle Guidance", dietaryLines, false);
+    drawSection("Specialist Consultation Advice", specialistLines, true);
+
+    // Footer Disclaimer
+    ctx.fillStyle = "#64748b";
+    ctx.font = "400 13px 'Plus Jakarta Sans', sans-serif";
+    ctx.fillText(
+        "Educational Science Exhibition Model • Informational purposes only. Always consult a licensed doctor.",
+        pad,
+        canvas.height - 36
+    );
+
+    const link = document.createElement("a");
+    const safeName = r.condition.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    link.download = `health-report-${safeName || "summary"}.png`;
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+}
 </script>
 
 </body>
