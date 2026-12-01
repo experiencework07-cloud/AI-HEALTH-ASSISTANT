@@ -871,7 +871,54 @@ body.theme-purple .specialist-box .box-title {
     .hud-bar {
         width: 18px;
     }
-}       
+} 
+/* Performance patch for smooth scrolling and instant typing */
+.container,
+.hud-theme-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(7, 19, 34, 0.96);
+}
+
+.container,
+.container::before,
+.container::after,
+.btn,
+.btn-submit,
+.btn::before,
+.btn-submit::before,
+.hud-theme-btn::before {
+    will-change: auto;
+}
+
+.container::after {
+    animation: none;
+    display: none;
+}
+
+.container {
+    animation: none;
+}
+
+textarea {
+    transition: border-color 0.15s ease;
+}
+
+textarea:focus {
+    box-shadow: 0 0 0 2px rgba(0, 245, 212, 0.25);
+}
+
+@media (max-width: 520px) {
+    .container,
+    .hud-theme-btn {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    textarea {
+        text-align: left;
+    }
+}    
 </style>
 </head>
 <body>
@@ -996,9 +1043,17 @@ body.theme-purple .specialist-box .box-title {
         }
     });
 
-    document.getElementById("symptoms").addEventListener("input", function () {
-        document.getElementById("validation-msg").style.display = "none";
-        document.getElementById("invalid-prompt-card").style.display = "none";
+    const symptomsBox = document.getElementById("symptoms");
+    const validationMsgEl = document.getElementById("validation-msg");
+    const invalidCardEl = document.getElementById("invalid-prompt-card");
+
+    symptomsBox.addEventListener("input", function () {
+        if (validationMsgEl.style.display !== "none") {
+            validationMsgEl.style.display = "none";
+        }
+        if (invalidCardEl.style.display !== "none") {
+            invalidCardEl.style.display = "none";
+        }
     });
 
     function fillTestCase(text) {
@@ -1051,22 +1106,55 @@ body.theme-purple .specialist-box .box-title {
     }
 
     function getElegantMaleVoice() {
-        const voices = cachedVoices.length ? cachedVoices : window.speechSynthesis.getVoices();
-        const preferredNames = [
-            "Google UK English Male",
-            "Daniel",
-            "Microsoft Ryan Online",
-            "Microsoft George",
-            "Alex",
-            "Arthur",
-            "Aaron",
-            "Male"
+        const synth = window.speechSynthesis;
+        if (!synth) return null;
+
+        const voices = synth.getVoices();
+        if (!voices || !voices.length) return null;
+
+        const maleHints = [
+            "male", "daniel", "arthur", "oliver", "george", "ryan",
+            "rishi", "alex", "aaron", "fred", "jorge", "prabhat", "google uk english male"
         ];
-        for (const name of preferredNames) {
-            const found = voices.find(v => v.lang.startsWith("en") && v.name.includes(name));
-            if (found) return found;
+        const femaleHints = [
+            "female", "zira", "samantha", "victoria", "karen", "moira",
+            "veena", "tessa", "susan", "fiona", "hazel", "aria", "jenny", "google us english"
+        ];
+
+        let bestVoice = null;
+        let bestScore = -999;
+
+        for (const voice of voices) {
+            const name = (voice.name || "").toLowerCase();
+            const lang = (voice.lang || "").toLowerCase();
+            let score = 0;
+
+            if (lang.startsWith("en-gb") || lang.startsWith("en-in") || lang.startsWith("en-us")) {
+                score += 20;
+            } else if (lang.startsWith("en")) {
+                score += 15;
+            }
+
+            if (maleHints.some(hint => name.includes(hint))) {
+                score += 60;
+            }
+            if (voice.name && /\bmale\b/i.test(voice.name)) {
+                score += 25;
+            }
+            if (femaleHints.some(hint => name.includes(hint))) {
+                score -= 80;
+            }
+            if (!voice.localService) {
+                score += 5;
+            }
+
+            if (score > bestScore) {
+                bestScore = score;
+                bestVoice = voice;
+            }
         }
-        return voices.find(v => v.lang.startsWith("en")) || voices[0] || null;
+
+        return bestVoice || voices[0];
     }
 
     function stopSpeech() {
@@ -1085,23 +1173,30 @@ body.theme-purple .specialist-box .box-title {
         if (wasSameButton) return;
 
         const lines = currentSpeechLines[sectionKey] || [];
-        if (!lines.length) return;
+        if (!lines.length || !window.speechSynthesis) return;
 
         speechCancelled = false;
         activeBtn = btnElement;
         btnElement.classList.add("speaking");
         btnElement.innerHTML = "⏹ Stop";
 
-        const maleVoice = getElegantMaleVoice();
+        let maleVoice = getElegantMaleVoice();
+        if (!maleVoice) {
+            await new Promise((r) => setTimeout(r, 120));
+            maleVoice = getElegantMaleVoice();
+        }
 
         for (let i = 0; i < lines.length; i++) {
             if (speechCancelled) break;
 
             await new Promise((resolve) => {
                 const utterance = new SpeechSynthesisUtterance(lines[i]);
-                if (maleVoice) utterance.voice = maleVoice;
-                utterance.rate = 0.94;
-                utterance.pitch = 0.92;
+                if (maleVoice) {
+                    utterance.voice = maleVoice;
+                    utterance.lang = maleVoice.lang;
+                }
+                utterance.rate = 0.92;
+                utterance.pitch = 0.82;
                 utterance.onend = resolve;
                 utterance.onerror = resolve;
                 window.speechSynthesis.speak(utterance);
@@ -1223,23 +1318,24 @@ body.theme-purple .specialist-box .box-title {
             loadingDiv.style.display = "none";
         }
     }
+
     function applyTheme(theme) {
-    const isPurple = theme === "purple";
-    document.body.classList.toggle("theme-purple", isPurple);
-    const label = document.getElementById("theme-label");
-    if (label) {
-        label.textContent = isPurple ? "Purple" : "Blue";
+        const isPurple = theme === "purple";
+        document.body.classList.toggle("theme-purple", isPurple);
+        const label = document.getElementById("theme-label");
+        if (label) {
+            label.textContent = isPurple ? "PURPLE" : "BLUE";
+        }
     }
-}
 
-function toggleTheme() {
-    const nextTheme = document.body.classList.contains("theme-purple") ? "blue" : "purple";
-    localStorage.setItem("aiHealthTheme", nextTheme);
-    applyTheme(nextTheme);
-}
+    function toggleTheme() {
+        const nextTheme = document.body.classList.contains("theme-purple") ? "blue" : "purple";
+        localStorage.setItem("aiHealthTheme", nextTheme);
+        applyTheme(nextTheme);
+    }
 
-// Restore saved theme on page load (defaults to original Blue)
-applyTheme(localStorage.getItem("aiHealthTheme") || "blue");
+    // Restore saved theme on page load (defaults to original Blue)
+    applyTheme(localStorage.getItem("aiHealthTheme") || "blue");
 </script>
 
 </body>
