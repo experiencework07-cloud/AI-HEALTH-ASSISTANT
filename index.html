@@ -1061,7 +1061,308 @@ textarea:focus {
         align-items: center;
         text-align: center;
     }
-}    
+}
+/* Suggest Nearby Hospitals & Clinics */
+.hospital-finder-wrap {
+    margin-top: 12px;
+}
+
+.hospital-main-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border-radius: 14px;
+    background: rgba(0, 187, 249, 0.11);
+    border: 1px solid rgba(0, 187, 249, 0.42);
+    color: var(--bio-blue);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hospital-main-btn:hover {
+    background: rgba(0, 187, 249, 0.2);
+    border-color: var(--bio-blue);
+    color: #ffffff;
+}
+
+.hospital-panel {
+    display: none;
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    background: rgba(3, 12, 24, 0.85);
+    border: 1px solid rgba(0, 187, 249, 0.28);
+}
+
+.hospital-panel.open {
+    display: block;
+}
+
+.hospital-panel-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.hospital-spec-tag {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--bio-teal);
+}
+
+.hospital-note {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.hospital-city-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.hospital-city-row input {
+    flex: 1;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 245, 212, 0.3);
+    background: rgba(2, 10, 21, 0.95);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+}
+
+.hospital-city-row input:focus {
+    outline: none;
+    border-color: var(--bio-teal);
+}
+
+.hospital-city-row button {
+    padding: 9px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--bio-teal);
+    color: #020813;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.hospital-status {
+    font-size: 0.84rem;
+    color: var(--bio-teal);
+    margin-bottom: 8px;
+}
+
+.hospital-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hospital-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 11px;
+    background: rgba(7, 19, 34, 0.9);
+    border: 1px solid rgba(0, 245, 212, 0.16);
+}
+
+.hospital-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hospital-item-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #f0f9ff;
+}
+
+.hospital-item-meta {
+    font-size: 0.77rem;
+    color: var(--text-secondary);
+}
+
+.hospital-map-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(0, 245, 212, 0.12);
+    border: 1px solid rgba(0, 245, 212, 0.35);
+    color: var(--bio-teal);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.hospital-map-btn:hover {
+    background: rgba(0, 245, 212, 0.24);
+    color: #ffffff;
+}
+
+.gmaps-fallback-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--bio-blue);
+    text-decoration: none;
+}
+
+.gmaps-fallback-link:hover {
+    text-decoration: underline;
+}
+
+/* Subtle Purple Theme Support */
+body.theme-purple .hospital-main-btn {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(168, 139, 250, 0.42);
+    color: #c4b5fd;
+}
+
+body.theme-purple .hospital-main-btn:hover {
+    background: rgba(139, 92, 246, 0.22);
+    border-color: #c4b5fd;
+    color: #ffffff;
+}
+
+/* Mobile (<520px) Alignment */
+@media (max-width: 520px) {
+    .hospital-panel-header,
+    .hospital-status {
+        text-align: center;
+        align-items: center;
+    }
+
+    .hospital-city-row {
+        flex-direction: column;
+    }
+
+    .hospital-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hospital-item-info {
+        align-items: center;
+    }
+}  
+/* 3-Block Location Fallback (State + City Autosuggest + Landmark) */
+.hospital-location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.loc-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+}
+
+.loc-field:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.loc-field label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.loc-field input {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(0, 245, 212, 0.3);
+    background: rgba(2, 10, 21, 0.95);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.86rem;
+}
+
+.loc-field input:focus {
+    outline: none;
+    border-color: var(--bio-teal);
+}
+
+.autosuggest-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    margin-top: 4px;
+    max-height: 165px;
+    overflow-y: auto;
+    border-radius: 10px;
+    background: #061526;
+    border: 1px solid rgba(0, 245, 212, 0.45);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+}
+
+.autosuggest-list.open {
+    display: block;
+}
+
+.autosuggest-item {
+    padding: 8px 12px;
+    font-size: 0.84rem;
+    color: #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+}
+
+.autosuggest-item:hover {
+    background: rgba(0, 245, 212, 0.16);
+    color: #ffffff;
+}
+
+.loc-search-btn {
+    grid-column: 1 / -1;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--bio-teal);
+    color: #020813;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+}
+
+.loc-search-btn:hover {
+    opacity: 0.92;
+}
+
+@media (max-width: 520px) {
+    .hospital-location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .loc-field,
+    .loc-field label,
+    .autosuggest-item {
+        text-align: center;
+    }
+}  
 </style>
 </head>
 <body>
@@ -1189,6 +1490,50 @@ textarea:focus {
         </button>
     </div>
 </div>
+<div class="hospital-finder-wrap">
+    <button type="button" id="suggest-hospitals-btn" class="hospital-main-btn" onclick="findNearbyHospitals()">
+        🏥 Suggest Nearby Hospitals & Clinics
+    </button>
+
+    <div id="hospital-panel" class="hospital-panel">
+        <div class="hospital-panel-header">
+            <span id="hospital-specialty-tag" class="hospital-spec-tag">Recommended Care: General Hospital</span>
+            <span class="hospital-note">If symptoms persist or worsen, consult a doctor promptly.</span>
+        </div>
+
+        <!-- Optional manual city fallback if GPS is blocked -->
+        <!-- 3-part fallback when location permission is denied: State + City (autosuggest) + Landmark -->
+        <div id="hospital-city-fallback" class="hospital-location-grid" style="display: none;">
+            <div class="loc-field">
+                <label for="hospital-state-input">State</label>
+                <input type="text" id="hospital-state-input" placeholder="e.g., Punjab" autocomplete="off" oninput="handleStateAutosuggest()" onfocus="handleStateAutosuggest()" />
+                <div id="state-suggestions" class="autosuggest-list"></div>
+            </div>
+
+            <div class="loc-field">
+                <label for="hospital-city-input">City</label>
+                <input type="text" id="hospital-city-input" placeholder="e.g., Jalandhar" autocomplete="off" oninput="handleCityAutosuggest()" onfocus="handleCityAutosuggest()" />
+                <div id="city-suggestions" class="autosuggest-list"></div>
+            </div>
+
+            <div class="loc-field">
+                <label for="hospital-landmark-input">Landmark (Optional)</label>
+                <input type="text" id="hospital-landmark-input" placeholder="e.g., Bus Stand, Model Town" autocomplete="off" />
+            </div>
+
+            <button type="button" class="loc-search-btn" onclick="searchHospitalsByLocationInputs()">
+                🔍 Find Matching Hospitals
+            </button>
+        </div>
+
+        <div id="hospital-status" class="hospital-status"></div>
+        <div id="hospital-list" class="hospital-list"></div>
+
+        <a id="gmaps-direct-link" class="gmaps-fallback-link" href="https://www.google.com/maps/search/hospital+near+me" target="_blank" rel="noopener noreferrer">
+            🗺️ View All Matching Specialists on Google Maps ↗
+        </a>
+    </div>
+</div>
     </div>
 
     <div class="disclaimer">
@@ -1264,6 +1609,8 @@ textarea:focus {
         const resultWrapper = document.getElementById("result-wrapper");
 
         resultWrapper.style.display = "none";
+        document.getElementById("hospital-panel").classList.remove("open");
+        document.getElementById("report-menu").classList.remove("open");
         invalidText.textContent = `Invalid Prompt: "${rawInput}" does not appear to describe any medical symptoms or health conditions. Please enter physical symptoms, discomforts, or wellness concerns.`;
         invalidCard.style.display = "block";
     }
@@ -1759,6 +2106,369 @@ function downloadReportImage() {
     link.download = `health-report-${safeName || "summary"}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
+}
+// Detect the right medical specialty from the AI's Specialist Advice & Condition
+const INDIAN_STATE_CITIES = {
+    "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Nellore", "Kurnool"],
+    "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat", "Tezpur"],
+    "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Darbhanga"],
+    "Chandigarh": ["Chandigarh"],
+    "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg"],
+    "Delhi": ["New Delhi", "Dwarka", "Rohini", "Saket", "Karol Bagh"],
+    "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa"],
+    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar"],
+    "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Hisar", "Karnal"],
+    "Himachal Pradesh": ["Shimla", "Dharamshala", "Mandi", "Solan", "Kullu"],
+    "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag"],
+    "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro"],
+    "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi"],
+    "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Kannur"],
+    "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain"],
+    "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad"],
+    "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Puri", "Sambalpur"],
+    "Punjab": ["Jalandhar", "Ludhiana", "Amritsar", "Patiala", "Bathinda", "Mohali", "Hoshiarpur", "Phagwara"],
+    "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner"],
+    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"],
+    "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar"],
+    "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra", "Noida", "Ghaziabad", "Prayagraj"],
+    "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani", "Rishikesh"],
+    "West Bengal": ["Kolkata", "Howrah", "Siliguri", "Durgapur", "Asansol"]
+};
+
+let citySuggestTimer = null;
+
+function renderSuggestionBox(boxEl, items, onPick) {
+    if (!boxEl) return;
+    if (!items || !items.length) {
+        boxEl.classList.remove("open");
+        boxEl.innerHTML = "";
+        return;
+    }
+    boxEl.innerHTML = "";
+    items.slice(0, 6).forEach(text => {
+        const div = document.createElement("div");
+        div.className = "autosuggest-item";
+        div.textContent = text;
+        div.onmousedown = (e) => {
+            e.preventDefault();
+            onPick(text);
+            boxEl.classList.remove("open");
+        };
+        boxEl.appendChild(div);
+    });
+    boxEl.classList.add("open");
+}
+
+function handleStateAutosuggest() {
+    const input = document.getElementById("hospital-state-input");
+    const box = document.getElementById("state-suggestions");
+    const q = (input.value || "").trim().toLowerCase();
+    const states = Object.keys(INDIAN_STATE_CITIES);
+    const matches = q ? states.filter(s => s.toLowerCase().includes(q)) : states;
+    renderSuggestionBox(box, matches, (chosen) => {
+        input.value = chosen;
+        document.getElementById("hospital-city-input").value = "";
+        handleCityAutosuggest();
+    });
+}
+
+function handleCityAutosuggest() {
+    const stateVal = (document.getElementById("hospital-state-input").value || "").trim();
+    const cityInput = document.getElementById("hospital-city-input");
+    const box = document.getElementById("city-suggestions");
+    const q = (cityInput.value || "").trim().toLowerCase();
+
+    const matchedStateKey = Object.keys(INDIAN_STATE_CITIES).find(
+        k => k.toLowerCase() === stateVal.toLowerCase()
+    );
+    const localPool = matchedStateKey
+        ? INDIAN_STATE_CITIES[matchedStateKey]
+        : Object.values(INDIAN_STATE_CITIES).flat();
+
+    const localMatches = q
+        ? localPool.filter(c => c.toLowerCase().includes(q))
+        : localPool.slice(0, 6);
+
+    if (localMatches.length > 0) {
+        renderSuggestionBox(box, localMatches, (chosen) => {
+            cityInput.value = chosen;
+        });
+    }
+
+    if (q.length >= 2) {
+        clearTimeout(citySuggestTimer);
+        citySuggestTimer = setTimeout(async () => {
+            try {
+                const queryStr = encodeURIComponent(`${cityInput.value.trim()} ${stateVal} India`.trim());
+                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&q=${queryStr}`);
+                const data = await res.json();
+                const remoteNames = (data || [])
+                    .map(d => (d.display_name || "").split(",")[0].trim())
+                    .filter(Boolean);
+                const merged = [...new Set([...localMatches, ...remoteNames])];
+                renderSuggestionBox(box, merged, (chosen) => {
+                    cityInput.value = chosen;
+                });
+            } catch {
+                // Keep local matches if network is slow
+            }
+        }, 250);
+    }
+}
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest(".loc-field")) {
+        document.getElementById("state-suggestions")?.classList.remove("open");
+        document.getElementById("city-suggestions")?.classList.remove("open");
+    }
+});
+
+// Detect appropriate medical specialty & filter keywords from symptoms/condition/specialist
+function detectMedicalSpecialty() {
+    const combinedText = (
+        (document.getElementById("symptoms")?.value || "") + " " +
+        (document.getElementById("res-condition")?.textContent || "") + " " +
+        (document.getElementById("res-specialist")?.textContent || "")
+    ).toLowerCase();
+
+    const specialties = [
+        {
+            keywords: ["eye", "conjunctivitis", "vision", "ophthalmologist", "redness in eye", "eye irritation"],
+            label: "Eye Hospital / Ophthalmologist Clinic",
+            boostTerms: ["eye", "netra", "ophthalmic", "vision", "retina", "hospital", "medical"]
+        },
+        {
+            keywords: ["migraine", "headache", "neurologist", "nerve", "dizzy", "vertigo"],
+            label: "Neurology & Multispecialty Hospital",
+            boostTerms: ["neuro", "brain", "multispecialty", "hospital", "medical"]
+        },
+        {
+            keywords: ["acidity", "gerd", "stomach", "digestive", "gastroenterologist", "nausea", "heartburn"],
+            label: "Gastroenterology & General Hospital",
+            boostTerms: ["gastro", "digestive", "multispecialty", "hospital", "medical"]
+        },
+        {
+            keywords: ["ear", "nose", "throat", "ent", "sinus", "tonsil", "sore throat"],
+            label: "ENT Specialist & Multispecialty Hospital",
+            boostTerms: ["ent", "ear", "throat", "multispecialty", "hospital", "medical"]
+        },
+        {
+            keywords: ["chest", "heart", "cardiologist", "palpitation", "breath"],
+            label: "Cardiology & Emergency Hospital",
+            boostTerms: ["heart", "cardiac", "multispecialty", "hospital", "medical"]
+        },
+        {
+            keywords: ["skin", "rash", "itch", "allergy", "dermatologist"],
+            label: "Skin Clinic & Multispecialty Hospital",
+            boostTerms: ["skin", "derma", "multispecialty", "hospital", "medical"]
+        },
+        {
+            keywords: ["bone", "joint", "back", "muscle", "orthopedic", "ache"],
+            label: "Orthopedic & Multispecialty Hospital",
+            boostTerms: ["ortho", "bone", "multispecialty", "hospital", "medical"]
+        }
+    ];
+
+    for (const spec of specialties) {
+        if (spec.keywords.some(k => combinedText.includes(k))) {
+            return spec;
+        }
+    }
+
+    return {
+        label: "General Physician & Multispecialty Hospital",
+        boostTerms: ["hospital", "medical", "multispecialty", "health"]
+    };
+}
+
+function isNonHumanOrIrrelevantFacility(nameLower, tags) {
+    const blockedWords = [
+        "pet", "vet", "veterinary", "animal", "livestock", "dog", "cat",
+        "poultry", "dairy", "cattle", "zoo", "kennel", "grooming"
+    ];
+    if (blockedWords.some(w => nameLower.includes(w))) return true;
+    const specialityTag = ((tags.healthcare || "") + " " + (tags["healthcare:speciality"] || "") + " " + (tags.amenity || "")).toLowerCase();
+    if (blockedWords.some(w => specialityTag.includes(w))) return true;
+    return false;
+}
+
+function scoreFacilityForSpecialty(place, spec) {
+    const n = place.name.toLowerCase();
+    let score = 0;
+
+    if (place.type === "Hospital") score += 25;
+    else if (place.type === "Clinic") score += 10;
+
+    if (spec.boostTerms.some(term => n.includes(term))) {
+        score += 35;
+    }
+    if (n.includes("multispecialty") || n.includes("multi specialty") || n.includes("civil hospital") || n.includes("medical")) {
+        score += 12;
+    }
+    // Slight preference for closer distance
+    score -= Math.min(20, (place.distance || 0) * 2.5);
+    return score;
+}
+
+function getDistanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return (R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1);
+}
+
+function renderHospitalCards(places, specialtyLabel) {
+    const listEl = document.getElementById("hospital-list");
+    listEl.innerHTML = "";
+
+    places.slice(0, 5).forEach((place, index) => {
+        const mapsQuery = encodeURIComponent(`${place.name} ${place.address || ""}`.trim());
+        const item = document.createElement("div");
+        item.className = "hospital-item";
+        item.innerHTML = `
+            <div class="hospital-item-info">
+                <div class="hospital-item-name">${index + 1}. ${place.name}</div>
+                <div class="hospital-item-meta">${place.type} • ${place.distance != null ? place.distance + " km away • " : ""}${specialtyLabel}</div>
+            </div>
+            <a class="hospital-map-btn" href="https://www.google.com/maps/search/?api=1&query=${mapsQuery}" target="_blank" rel="noopener noreferrer">
+                📍 Directions
+            </a>
+        `;
+        listEl.appendChild(item);
+    });
+}
+
+async function fetchHospitalsNearCoords(lat, lon, specObj) {
+    const statusEl = document.getElementById("hospital-status");
+    const listEl = document.getElementById("hospital-list");
+    statusEl.textContent = `Finding matching ${specObj.label.toLowerCase()} options nearby...`;
+    listEl.innerHTML = "";
+
+    const overpassQuery = `
+        [out:json][timeout:12];
+        (
+          node["amenity"~"hospital|clinic"](around:7000,${lat},${lon});
+          way["amenity"~"hospital|clinic"](around:7000,${lat},${lon});
+        );
+        out center 30;
+    `;
+
+    try {
+        const res = await fetch("https://overpass-api.de/api/interpreter", {
+            method: "POST",
+            body: overpassQuery
+        });
+        const data = await res.json();
+
+        const places = (data.elements || [])
+            .map(el => {
+                const tags = el.tags || {};
+                const name = (tags.name || "").trim();
+                const nameLower = name.toLowerCase();
+                const pLat = el.lat || el.center?.lat;
+                const pLon = el.lon || el.center?.lon;
+
+                if (!name || !pLat || !pLon) return null;
+                if (isNonHumanOrIrrelevantFacility(nameLower, tags)) return null;
+
+                const dist = parseFloat(getDistanceKm(lat, lon, pLat, pLon));
+                const placeObj = {
+                    name,
+                    type: tags.amenity === "clinic" ? "Clinic" : "Hospital",
+                    address: tags["addr:street"] || tags["addr:city"] || "",
+                    distance: dist
+                };
+                placeObj.score = scoreFacilityForSpecialty(placeObj, specObj);
+                return placeObj;
+            })
+            .filter(Boolean)
+            .sort((a, b) => b.score - a.score || a.distance - b.distance);
+
+        if (places.length > 0) {
+            statusEl.textContent = `Top ${Math.min(5, places.length)} relevant facilities for ${specObj.label}:`;
+            renderHospitalCards(places, specObj.label);
+        } else {
+            statusEl.textContent = `No matching human hospitals listed within 7 km on OpenStreetMap. Use Google Maps below for ${specObj.label}:`;
+        }
+    } catch {
+        statusEl.textContent = `Could not load live map facilities right now. Tap Google Maps below for ${specObj.label}:`;
+    }
+}
+
+function findNearbyHospitals() {
+    const panel = document.getElementById("hospital-panel");
+    const statusEl = document.getElementById("hospital-status");
+    const fallbackRow = document.getElementById("hospital-city-fallback");
+    const specTag = document.getElementById("hospital-specialty-tag");
+    const directLink = document.getElementById("gmaps-direct-link");
+
+    panel.classList.add("open");
+    const specObj = detectMedicalSpecialty();
+    specTag.textContent = `Recommended Department: ${specObj.label}`;
+    directLink.href = `https://www.google.com/maps/search/${encodeURIComponent(specObj.label + " near me")}`;
+
+    if (!navigator.geolocation) {
+        statusEl.textContent = "Location unavailable. Enter your State, City, and Landmark below:";
+        fallbackRow.style.display = "grid";
+        return;
+    }
+
+    statusEl.textContent = "Checking your location for relevant hospitals...";
+    navigator.geolocation.getCurrentPosition(
+        (pos) => {
+            fallbackRow.style.display = "none";
+            fetchHospitalsNearCoords(pos.coords.latitude, pos.coords.longitude, specObj);
+        },
+        () => {
+            statusEl.textContent = "Location permission denied. Enter your State, City (with autosuggest), and Landmark below:";
+            fallbackRow.style.display = "grid";
+        },
+        { timeout: 8000 }
+    );
+}
+
+async function searchHospitalsByLocationInputs() {
+    const stateVal = (document.getElementById("hospital-state-input")?.value || "").trim();
+    const cityVal = (document.getElementById("hospital-city-input")?.value || "").trim();
+    const landmarkVal = (document.getElementById("hospital-landmark-input")?.value || "").trim();
+
+    const statusEl = document.getElementById("hospital-status");
+    const directLink = document.getElementById("gmaps-direct-link");
+    const specObj = detectMedicalSpecialty();
+
+    if (!cityVal && !stateVal) {
+        statusEl.textContent = "Please enter at least a State or City to search.";
+        return;
+    }
+
+    const locationParts = [landmarkVal, cityVal, stateVal, "India"].filter(Boolean);
+    const fullQuery = locationParts.join(", ");
+    directLink.href = `https://www.google.com/maps/search/${encodeURIComponent(specObj.label + " near " + fullQuery)}`;
+    statusEl.textContent = `Searching ${specObj.label} near ${fullQuery}...`;
+
+    // Geocode landmark + city + state first, then city + state if landmark is specific
+    const searchCandidates = landmarkVal
+        ? [`${landmarkVal}, ${cityVal}, ${stateVal}`, `${cityVal}, ${stateVal}`].map(s => s.replace(/,\s*,/g, ",").replace(/^,\s*|,\s*$/g, ""))
+        : [`${cityVal}, ${stateVal}`.replace(/^,\s*|,\s*$/g, "")];
+
+    for (const candidate of searchCandidates) {
+        try {
+            const geoRes = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(candidate)}`);
+            const geoData = await geoRes.json();
+            if (geoData && geoData.length > 0) {
+                await fetchHospitalsNearCoords(parseFloat(geoData[0].lat), parseFloat(geoData[0].lon), specObj);
+                return;
+            }
+        } catch {
+            // Try next candidate
+        }
+    }
+
+    statusEl.textContent = `Couldn't pinpoint exact coordinates. Tap Google Maps below for ${specObj.label} near ${fullQuery}:`;
 }
 </script>
 
