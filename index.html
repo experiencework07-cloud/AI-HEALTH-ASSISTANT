@@ -2250,7 +2250,7 @@ async function fetchHospitalsFromWorker(locationPayload) {
     const symptoms = document.getElementById("symptoms")?.value.trim() || "";
     const condition = document.getElementById("res-condition")?.textContent.trim() || "";
 
-    statusEl.textContent = "Finding ~5 hospitals & clinics for your symptoms...";
+    statusEl.textContent = "Finding suitable hospitals & clinics within max distance...";
     resultsEl.innerHTML = "";
 
     try {
@@ -2279,20 +2279,20 @@ async function fetchHospitalsFromWorker(locationPayload) {
         resultsEl.innerHTML = `
     <div class="hospital-specialty-banner">
         <strong>Recommended Care Focus:</strong> ${payload.recommendedSpecialty || "General & Specialty Care"}<br>
-        <span>${payload.triageNote || "Visit a nearby hospital or specialist if symptoms persist or worsen."}</span>
+        <span>${payload.triageNote || "Visit a hospital or specialist if symptoms persist or worsen."}</span>
+        ${payload.rangeSummary ? `<div style="margin-top:6px;font-size:0.8rem;opacity:0.85;">📏 ${payload.rangeSummary}</div>` : ""}
     </div>
     ${hospitals.map(h => {
         const cityLabel = h.actualCity ? h.actualCity : "City not specified";
-        const nearbyTag = h.isNearbyCity
-            ? ` <span style="color:#fbbf24;font-weight:700;">(Nearby city)</span>`
-            : "";
+        const distLabel = typeof h.distanceKm === "number" ? `${h.distanceKm} km` : "Distance N/A";
+        const rangeBadge = ` <span style="color:#34d399;font-weight:700;">• Within max limit</span>`;
         return `
             <div class="hospital-card">
                 <div class="hospital-card-top">
                     <span class="hospital-name">${h.name || "Hospital / Clinic"}</span>
                     <span class="hospital-type-tag">${h.type || "Medical Center"}</span>
                 </div>
-                <div class="hospital-area">🏙️ Actual City: <strong>${cityLabel}</strong>${nearbyTag}${h.area ? ` • ${h.area}` : ""}</div>
+                <div class="hospital-area">🏙️ <strong>${cityLabel}</strong> • <strong>${distLabel}</strong>${rangeBadge}${h.area ? ` • ${h.area}` : ""}</div>
                 <div class="hospital-why">${h.whySuitable || ""}</div>
             </div>
         `;
