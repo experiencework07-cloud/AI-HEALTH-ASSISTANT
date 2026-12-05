@@ -2021,36 +2021,66 @@ function downloadReportImage() {
 const hospitalWorkerUrl = "https://health-hospital-finder.experience-work07.workers.dev/";
 
 const STATE_CITY_DATA = {
-    "Punjab": ["Jalandhar", "Amritsar", "Ludhiana", "Chandigarh", "Patiala", "Bathinda", "Hoshiarpur", "Mohali", "Pathankot", "Kapurthala"],
+    "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Tirupati", "Nellore", "Kurnool", "Rajahmundry", "Kakinada"],
+    "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Tawang", "Pasighat", "Ziro"],
+    "Assam": ["Guwahati", "Dibrugarh", "Silchar", "Jorhat", "Tezpur", "Nagaon"],
+    "Bihar": ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur", "Darbhanga", "Purnia"],
+    "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Durg", "Jagdalpur"],
+    "Goa": ["Panaji", "Margao", "Vasco da Gama", "Mapusa", "Ponda"],
+    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Gandhinagar", "Anand", "Vapi"],
+    "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar", "Rohtak", "Sonipat", "Panchkula"],
+    "Himachal Pradesh": ["Shimla", "Dharamshala", "Manali", "Solan", "Mandi", "Kullu", "Baddi"],
+    "Jharkhand": ["Ranchi", "Jamshedpur", "Dhanbad", "Bokaro", "Hazaribagh", "Deoghar"],
+    "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi", "Davangere", "Ballari", "Shivamogga"],
+    "Kerala": ["Kochi", "Thiruvananthapuram", "Kozhikode", "Thrissur", "Kannur", "Kollam", "Alappuzha"],
+    "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Ratlam"],
+    "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad", "Solapur", "Kolhapur", "Navi Mumbai"],
+    "Manipur": ["Imphal", "Thoubal", "Bishnupur", "Churachandpur"],
+    "Meghalaya": ["Shillong", "Tura", "Jowai", "Nongstoin"],
+    "Mizoram": ["Aizawl", "Lunglei", "Champhai", "Serchhip"],
+    "Nagaland": ["Kohima", "Dimapur", "Mokokchung", "Tuensang"],
+    "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri"],
+    "Punjab": ["Jalandhar", "Amritsar", "Ludhiana", "Patiala", "Bathinda", "Hoshiarpur", "Mohali", "Pathankot", "Kapurthala", "Moga", "Phagwara", "Firozpur"],
+    "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota", "Ajmer", "Bikaner", "Alwar", "Sikar"],
+    "Sikkim": ["Gangtok", "Namchi", "Gyalshing", "Mangan"],
+    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tirunelveli", "Erode", "Vellore"],
+    "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Khammam"],
+    "Tripura": ["Agartala", "Udaipur", "Dharmanagar", "Kailashahar"],
+    "Uttar Pradesh": ["Lucknow", "Noida", "Ghaziabad", "Varanasi", "Kanpur", "Agra", "Prayagraj", "Meerut", "Bareilly", "Gorakhpur", "Aligarh"],
+    "Uttarakhand": ["Dehradun", "Haridwar", "Haldwani", "Roorkee", "Rishikesh", "Nainital"],
+    "West Bengal": ["Kolkata", "Howrah", "Siliguri", "Durgapur", "Asansol", "Kharagpur", "Bardhaman"],
+    "Andaman and Nicobar Islands": ["Port Blair"],
     "Chandigarh": ["Chandigarh"],
+    "Dadra and Nagar Haveli and Daman and Diu": ["Daman", "Diu", "Silvassa"],
     "Delhi": ["New Delhi", "Dwarka", "Rohini", "Saket", "Karol Bagh"],
-    "Haryana": ["Gurugram", "Faridabad", "Panipat", "Ambala", "Karnal", "Hisar"],
-    "Himachal Pradesh": ["Shimla", "Dharamshala", "Manali", "Solan", "Mandi"],
-    "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik", "Thane", "Aurangabad"],
-    "Karnataka": ["Bengaluru", "Mysuru", "Mangaluru", "Hubballi", "Belagavi"],
-    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem"],
-    "Telangana": ["Hyderabad", "Warangal", "Nizamabad"],
-    "Uttar Pradesh": ["Lucknow", "Noida", "Ghaziabad", "Varanasi", "Kanpur", "Agra"],
-    "Rajasthan": ["Jaipur", "Jodhpur", "Udaipur", "Kota"],
-    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot"],
-    "West Bengal": ["Kolkata", "Howrah", "Siliguri", "Durgapur"]
+    "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla", "Udhampur"],
+    "Ladakh": ["Leh", "Kargil"],
+    "Lakshadweep": ["Kavaratti"],
+    "Puducherry": ["Puducherry", "Karaikal", "Mahe", "Yanam"]
 };
 
 const ALL_STATES = Object.keys(STATE_CITY_DATA);
 const ALL_CITIES = Array.from(new Set(Object.values(STATE_CITY_DATA).flat()));
 
+let cityDebounceTimer = null;
+let cityFetchController = null;
+
 function renderSuggestionDropdown(listEl, items, onPick) {
-    if (!items.length) {
+    if (!items || !items.length) {
         listEl.classList.remove("open");
         listEl.innerHTML = "";
         return;
     }
-    listEl.innerHTML = items.slice(0, 8).map(item =>
-        `<div class="suggestion-item" data-val="${item.replace(/"/g, "&quot;")}">${item}</div>`
-    ).join("");
+    listEl.innerHTML = items.slice(0, 10).map(item => {
+        const label = typeof item === "string" ? item : item.label;
+        const value = typeof item === "string" ? item : item.value;
+        const stateHint = typeof item === "object" && item.state ? item.state : "";
+        return `<div class="suggestion-item" data-val="${value.replace(/"/g, "&quot;")}" data-state="${stateHint.replace(/"/g, "&quot;")}">${label}</div>`;
+    }).join("");
+
     listEl.querySelectorAll(".suggestion-item").forEach(el => {
         el.addEventListener("click", () => {
-            onPick(el.getAttribute("data-val"));
+            onPick(el.getAttribute("data-val"), el.getAttribute("data-state"));
             listEl.classList.remove("open");
         });
     });
@@ -2063,6 +2093,7 @@ function onStateInput() {
     const matches = val
         ? ALL_STATES.filter(s => s.toLowerCase().includes(val))
         : ALL_STATES;
+
     renderSuggestionDropdown(listEl, matches, (picked) => {
         document.getElementById("loc-state").value = picked;
         document.getElementById("loc-city").value = "";
@@ -2070,24 +2101,103 @@ function onStateInput() {
     });
 }
 
-function onCityInput() {
-    const stateVal = (document.getElementById("loc-state")?.value || "").trim();
-    const cityVal = (document.getElementById("loc-city")?.value || "").trim().toLowerCase();
-    const listEl = document.getElementById("city-suggestions");
-
+function getLocalCityMatches(stateVal, cityVal) {
     const pool = STATE_CITY_DATA[stateVal] ? STATE_CITY_DATA[stateVal] : ALL_CITIES;
-    const matches = cityVal
-        ? pool.filter(c => c.toLowerCase().includes(cityVal))
+    const filtered = cityVal
+        ? pool.filter(c => c.toLowerCase().includes(cityVal.toLowerCase()))
         : pool;
 
-    renderSuggestionDropdown(listEl, matches, (picked) => {
-        document.getElementById("loc-city").value = picked;
-        // Auto-fill state if a city was picked while state was blank
-        if (!document.getElementById("loc-state").value.trim()) {
-            const matchedState = Object.keys(STATE_CITY_DATA).find(st => STATE_CITY_DATA[st].includes(picked));
-            if (matchedState) document.getElementById("loc-state").value = matchedState;
+    return filtered.map(city => {
+        const matchedState = STATE_CITY_DATA[stateVal]
+            ? stateVal
+            : (Object.keys(STATE_CITY_DATA).find(st => STATE_CITY_DATA[st].includes(city)) || "");
+        return {
+            value: city,
+            state: matchedState,
+            label: matchedState ? `${city} <span style="opacity:0.65;font-size:0.78rem;">(${matchedState})</span>` : city
+        };
+    });
+}
+
+function onCityInput() {
+    const stateVal = (document.getElementById("loc-state")?.value || "").trim();
+    const cityVal = (document.getElementById("loc-city")?.value || "").trim();
+    const listEl = document.getElementById("city-suggestions");
+
+    const localMatches = getLocalCityMatches(stateVal, cityVal);
+    renderSuggestionDropdown(listEl, localMatches, (pickedCity, pickedState) => {
+        document.getElementById("loc-city").value = pickedCity;
+        const stateInput = document.getElementById("loc-state");
+        if (pickedState && (!stateInput.value.trim() || !STATE_CITY_DATA[stateInput.value.trim()])) {
+            stateInput.value = pickedState;
         }
     });
+
+    clearTimeout(cityDebounceTimer);
+    if (cityVal.length < 2) return;
+
+    cityDebounceTimer = setTimeout(async () => {
+        if (cityFetchController) cityFetchController.abort();
+        cityFetchController = new AbortController();
+
+        try {
+            const queryText = stateVal ? `${cityVal}, ${stateVal}, India` : `${cityVal}, India`;
+            const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=8&q=${encodeURIComponent(queryText)}`;
+            const res = await fetch(url, {
+                signal: cityFetchController.signal,
+                headers: { "Accept": "application/json" }
+            });
+            if (!res.ok) return;
+
+            const places = await res.json();
+            const seen = new Set();
+            const remoteItems = [];
+
+            for (const p of places) {
+                const addr = p.address || {};
+                const cityName = addr.city || addr.town || addr.village || addr.municipality || addr.county || (p.display_name || "").split(",")[0].trim();
+                const stateName = addr.state || stateVal || "";
+                if (!cityName) continue;
+
+                const key = `${cityName.toLowerCase()}|${stateName.toLowerCase()}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
+
+                remoteItems.push({
+                    value: cityName,
+                    state: stateName,
+                    label: stateName ? `${cityName} <span style="opacity:0.65;font-size:0.78rem;">(${stateName})</span>` : cityName
+                });
+            }
+
+            if (remoteItems.length) {
+                const combined = [...remoteItems];
+                for (const loc of localMatches) {
+                    const exists = combined.some(item => item.value.toLowerCase() === loc.value.toLowerCase());
+                    if (!exists) combined.push(loc);
+                }
+                renderSuggestionDropdown(listEl, combined, (pickedCity, pickedState) => {
+                    document.getElementById("loc-city").value = pickedCity;
+                    const stateInput = document.getElementById("loc-state");
+                    if (pickedState && !stateInput.value.trim()) {
+                        stateInput.value = pickedState;
+                    }
+                });
+            }
+        } catch (err) {
+            if (err.name !== "AbortError") {
+                // Keep local suggestions visible if network fails
+            }
+        }
+    }, 250);
+}
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest(".autosuggest-wrap")) {
+        document.getElementById("state-suggestions")?.classList.remove("open");
+        document.getElementById("city-suggestions")?.classList.remove("open");
+    }
+});
 }
 
 document.addEventListener("click", (e) => {
